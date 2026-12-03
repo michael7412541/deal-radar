@@ -61,6 +61,16 @@ function escapeHtml(str) {
     .replaceAll('"', "&quot;");
 }
 
+function renderPhoto(src, alt, topBadge, topTone, bottomLabel) {
+  return `
+    <div class="photo-box">
+      <img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" onerror="this.parentElement.classList.add('is-fallback'); this.replaceWith(document.createTextNode('${escapeHtml(alt)}'));" />
+      ${topBadge ? `<span class="photo-badge-tl ${escapeHtml(topTone || "")}">${escapeHtml(topBadge)}</span>` : ""}
+      ${bottomLabel ? `<span class="photo-badge-bl">${escapeHtml(bottomLabel)}</span>` : ""}
+    </div>
+  `;
+}
+
 function renderPriority() {
   const { tv, table, phone } = state.data.priorityTargets;
   const pct = Math.min(100, Math.max(8, Math.round(((phone.msrp - phone.currentLow) / (phone.msrp - phone.targetPrice)) * 100)));
@@ -76,22 +86,25 @@ function renderPriority() {
       <div class="compare-grid">
         ${group.picks.map((p, idx) => `
           <article class="compare-card ${idx === 0 ? "highlight" : ""}">
-            <div class="compare-top">
+            ${renderPhoto(p.image, p.name, p.badge, idx === 0 ? "hot" : "olive", p.source)}
+            <div class="card-inner">
               <h3>${escapeHtml(p.name)}</h3>
-              <span class="pick-badge">${escapeHtml(p.badge)}</span>
-            </div>
-            <div class="price-figure">${escapeHtml(p.priceText)}</div>
-            <div class="spec-list">
-              ${Object.entries(p.specs).map(([k, v]) => `
-                <div class="spec-row">
-                  <span class="spec-key">${escapeHtml(k)}</span>
-                  <span class="spec-val">${escapeHtml(v)}</span>
-                </div>
-              `).join("")}
-            </div>
-            <p class="verdict">${escapeHtml(p.verdict)}</p>
-            <div class="deal-actions">
-              <a class="primary-link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">查看通路（${escapeHtml(p.source)}）</a>
+              <div class="price-row">
+                <span class="price-figure">${escapeHtml(p.priceText)}</span>
+                ${p.origPriceText ? `<span class="orig-note">${escapeHtml(p.origPriceText)}</span>` : ""}
+              </div>
+              <div class="spec-list">
+                ${Object.entries(p.specs).map(([k, v]) => `
+                  <div class="spec-row">
+                    <span class="spec-key">${escapeHtml(k)}</span>
+                    <span class="spec-val">${escapeHtml(v)}</span>
+                  </div>
+                `).join("")}
+              </div>
+              <p class="verdict">${escapeHtml(p.verdict)}</p>
+              <div class="deal-actions">
+                <a class="primary-link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">查看商品（${escapeHtml(p.source)}）</a>
+              </div>
             </div>
           </article>
         `).join("")}
@@ -108,21 +121,24 @@ function renderPriority() {
         <span class="budget-tag">目標 NT$${phone.targetPrice.toLocaleString()} 以內</span>
       </div>
       <div class="watch-card">
-        <div class="watch-top">
-          <strong>目前空機行情追蹤</strong>
-          <span class="watch-status ${isHit ? "hit" : ""}">${escapeHtml(phone.status)}</span>
-        </div>
-        <div class="price-track">
-          <div class="price-box"><span>台灣原價</span><strong>NT$${phone.msrp.toLocaleString()}</strong></div>
-          <div class="price-box"><span>目前通訊行低價</span><strong>NT$${phone.currentLow.toLocaleString()}</strong></div>
-          <div class="price-box"><span>入手目標價</span><strong>NT$${phone.targetPrice.toLocaleString()}</strong></div>
-        </div>
-        <div class="progress-rail" aria-label="降價進度 ${pct}%">
-          <div class="progress-fill" style="width:${pct}%"></div>
-        </div>
-        <p class="verdict">${escapeHtml(phone.note)}</p>
-        <div class="deal-actions" style="margin-top:12px;">
-          <a class="primary-link" href="${escapeHtml(phone.url)}" target="_blank" rel="noopener noreferrer">查看地標網通即時報價</a>
+        ${renderPhoto(phone.image, phone.name, isHit ? "已達目標價" : "價格監控中", isHit ? "hot" : "olive", "台灣通訊行行情")}
+        <div class="watch-body">
+          <div class="watch-top">
+            <strong>目前空機行情追蹤</strong>
+            <span class="watch-status ${isHit ? "hit" : ""}">${escapeHtml(phone.status)}</span>
+          </div>
+          <div class="price-track">
+            <div class="price-box"><span>台灣原價</span><strong>NT$${phone.msrp.toLocaleString()}</strong></div>
+            <div class="price-box"><span>目前低價</span><strong>NT$${phone.currentLow.toLocaleString()}</strong></div>
+            <div class="price-box"><span>入手目標</span><strong>NT$${phone.targetPrice.toLocaleString()}</strong></div>
+          </div>
+          <div class="progress-rail" aria-label="降價進度 ${pct}%">
+            <div class="progress-fill" style="width:${pct}%"></div>
+          </div>
+          <p class="verdict">${escapeHtml(phone.note)}</p>
+          <div class="deal-actions" style="margin-top:12px;">
+            <a class="primary-link" href="${escapeHtml(phone.url)}" target="_blank" rel="noopener noreferrer">查看地標網通即時報價</a>
+          </div>
         </div>
       </div>
     </div>
@@ -143,7 +159,7 @@ function getFilteredDeals() {
       if (state.activeTab === "kitchen" && d.category !== "kitchen") return false;
       if (state.deepOnly && (d.discountPercent || 0) < 40) return false;
       if (q) {
-        const hay = `${d.title} ${d.brand} ${d.priceNote} ${d.reason} ${d.promoCode || ""}`.toLowerCase();
+        const hay = `${d.title} ${d.brand} ${d.salePrice || ""} ${d.fitNote || ""} ${d.reason} ${d.promoCode || ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -156,7 +172,7 @@ function renderDeals() {
   if (items.length === 0) {
     els.viewDeals.innerHTML = `
       <div class="empty-state">
-        <p>目前這個篩選條件下沒有符合的項目。</p>
+        <p>目前這個篩選條件下沒有符合的單品。</p>
         <p>可以取消「只看 6 折以下」開關，或切換其他分類查看。</p>
       </div>
     `;
@@ -164,30 +180,31 @@ function renderDeals() {
   }
 
   els.viewDeals.innerHTML = `
-    <div class="deal-list">
+    <div class="deal-grid">
       ${items.map((d) => {
         const isDeep = (d.discountPercent || 0) >= 40;
         const isWife = d.category === "wife";
         const isSaved = state.savedIds.has(d.id);
+        const badgeTone = isDeep ? "hot" : isWife ? "wife" : "olive";
         return `
-          <article class="deal-card ${isDeep ? "deep-deal" : ""} ${isWife ? "wife-deal" : ""}">
-            <div class="discount-stamp">
-              <span class="stamp-main">${escapeHtml(d.discountLabel)}</span>
-              <span class="stamp-sub">${escapeHtml(d.expires || "限時活動")}</span>
-            </div>
-            <div class="deal-body">
+          <article class="product-card ${isDeep ? "deep-deal" : ""} ${isWife ? "wife-deal" : ""}">
+            ${renderPhoto(d.image, d.title, d.discountLabel, badgeTone, `${d.brand}｜${d.shipping}`)}
+            <div class="card-inner">
               <div class="deal-meta">
-                <span class="tag">${escapeHtml(d.brand)}</span>
-                ${d.fromGmail ? '<span class="tag tag-gmail">Gmail 即時信件</span>' : ""}
+                ${d.fromGmail ? '<span class="tag tag-gmail">Gmail 即時特價</span>' : ""}
                 ${isWife ? '<span class="tag tag-wife">老婆專區</span>' : ""}
-                <span class="tag">${escapeHtml(d.shipping)}</span>
+                <span class="tag">${escapeHtml(d.expires || "限時活動")}</span>
               </div>
               <h3>${escapeHtml(d.title)}</h3>
-              <p class="deal-price-note">${escapeHtml(d.priceNote)}</p>
+              <div class="price-row">
+                <span class="price-figure">${escapeHtml(d.salePrice || "")}</span>
+                ${d.origPrice ? `<span class="orig-price">${escapeHtml(d.origPrice)}</span>` : ""}
+              </div>
+              ${d.fitNote ? `<p class="fit-note">${escapeHtml(d.fitNote)}</p>` : ""}
               <p class="deal-reason">${escapeHtml(d.reason)}</p>
               <div class="deal-actions">
-                <a class="primary-link" href="${escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer">前往官網查看</a>
-                ${d.promoCode ? `<button class="code-btn" data-copy="${escapeHtml(d.promoCode)}">複製碼：${escapeHtml(d.promoCode)}</button>` : ""}
+                <a class="primary-link" href="${escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer">前往查看單品</a>
+                ${d.promoCode ? `<button class="code-btn" data-copy="${escapeHtml(d.promoCode)}">碼：${escapeHtml(d.promoCode)}</button>` : ""}
                 <button class="ghost-btn ${isSaved ? "saved" : ""}" data-save="${escapeHtml(d.id)}">${isSaved ? "已收藏" : "收藏"}</button>
                 ${state.activeTab !== "saved" ? `<button class="ghost-btn" data-dismiss="${escapeHtml(d.id)}">略過</button>` : ""}
               </div>
