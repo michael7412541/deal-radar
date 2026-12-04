@@ -16,21 +16,37 @@
         <h1>選物雷達</h1>
         <p class="subtitle">個人裝備、老婆好物與近期必買比價，每小時自動巡檢</p>
       </div>
-      <div class="status-pill" id="updatedBadge" aria-live="polite">
-        <span class="status-dot"></span>
-        <span id="updatedTime">讀取更新時間中...</span>
+      <div class="masthead-controls">
+        <div class="snapshot-picker" id="snapshotPicker">
+          <label for="snapshotSelect" class="snapshot-label">時間點</label>
+          <select id="snapshotSelect" class="snapshot-select" aria-label="選擇巡檢時間點">
+            <option value="">讀取中...</option>
+          </select>
+          <button class="snapshot-latest-btn" id="backToLatestBtn" hidden>回最新</button>
+        </div>
+        <div class="status-pill" id="updatedBadge" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="updatedTime">讀取更新時間中...</span>
+        </div>
       </div>
     </div>
     <div class="container summary-bar" id="updateSummary"></div>
   </header>
 
+  <div class="history-banner" id="historyNotice" hidden>
+    <div class="container history-banner-inner">
+      <span id="historyNoticeText">目前正在檢視歷史時間點紀錄</span>
+      <button class="history-banner-btn" id="bannerLatestBtn">切換回最新時間點</button>
+    </div>
+  </div>
+
   <nav class="tab-bar" aria-label="主分類導覽">
     <div class="container tab-scroll">
       <button class="tab-btn active" data-tab="priority">近期必買</button>
-      <button class="tab-btn" data-tab="gmail">信箱快訊</button>
-      <button class="tab-btn" data-tab="mine">你的裝備</button>
-      <button class="tab-btn" data-tab="wife">老婆專區</button>
-      <button class="tab-btn" data-tab="kitchen">廚具升級</button>
+      <button class="tab-btn" data-tab="gmail">信箱快訊 <span class="count-chip" id="countGmail">0</span></button>
+      <button class="tab-btn" data-tab="mine">你的裝備 <span class="count-chip" id="countMine">0</span></button>
+      <button class="tab-btn" data-tab="wife">老婆專區 <span class="count-chip" id="countWife">0</span></button>
+      <button class="tab-btn" data-tab="kitchen">廚具升級 <span class="count-chip" id="countKitchen">0</span></button>
       <button class="tab-btn" data-tab="saved">已收藏 <span class="count-chip" id="savedCount">0</span></button>
       <button class="tab-btn" data-tab="profile">個人檔</button>
     </div>

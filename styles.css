@@ -85,6 +85,91 @@ img {
   font-family: "Space Grotesk", "Noto Sans TC", sans-serif;
 }
 
+.masthead-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.snapshot-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 4px 8px 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.snapshot-label {
+  color: #c5c9c2;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.snapshot-select {
+  background: #2b322e;
+  color: #f8f6f1;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-family: "Space Grotesk", "Noto Sans TC", sans-serif;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.snapshot-select:focus {
+  outline: 2px solid #7cc48e;
+  outline-offset: 1px;
+}
+
+.snapshot-latest-btn {
+  border: none;
+  background: var(--accent-rust);
+  color: #fff;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.history-banner {
+  background: var(--accent-rust-soft);
+  border-bottom: 1px solid #d4a695;
+  color: var(--accent-rust);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.history-banner-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.history-banner-btn {
+  border: 1px solid var(--accent-rust);
+  background: #fff;
+  color: var(--accent-rust);
+  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.history-banner-btn:hover {
+  background: var(--accent-rust);
+  color: #fff;
+}
+
 .status-dot {
   width: 8px;
   height: 8px;

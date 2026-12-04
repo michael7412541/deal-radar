@@ -3,6 +3,9 @@ const STORAGE_DISMISSED = "dealRadar.dismissedIds.v1";
 
 const state = {
   data: null,
+  history: [],
+  latestSnapshotId: null,
+  activeSnapshotId: null,
   activeTab: "priority",
   query: "",
   deepOnly: false,
@@ -13,6 +16,15 @@ const state = {
 const els = {
   updatedTime: document.getElementById("updatedTime"),
   updateSummary: document.getElementById("updateSummary"),
+  snapshotSelect: document.getElementById("snapshotSelect"),
+  backToLatestBtn: document.getElementById("backToLatestBtn"),
+  historyNotice: document.getElementById("historyNotice"),
+  historyNoticeText: document.getElementById("historyNoticeText"),
+  bannerLatestBtn: document.getElementById("bannerLatestBtn"),
+  countGmail: document.getElementById("countGmail"),
+  countMine: document.getElementById("countMine"),
+  countWife: document.getElementById("countWife"),
+  countKitchen: document.getElementById("countKitchen"),
   savedCount: document.getElementById("savedCount"),
   filterBar: document.getElementById("filterBar"),
   searchInput: document.getElementById("searchInput"),
@@ -256,11 +268,55 @@ function renderProfile() {
   `;
 }
 
+function updateTabCounts() {
+  const deals = (state.data && state.data.deals) || [];
+  const active = deals.filter((d) => !state.dismissedIds.has(d.id));
+  if (els.countGmail) els.countGmail.textContent = active.filter((d) => d.fromGmail).length;
+  if (els.countMine) els.countMine.textContent = active.filter((d) => d.category === "mine").length;
+  if (els.countWife) els.countWife.textContent = active.filter((d) => d.category === "wife").length;
+  if (els.countKitchen) els.countKitchen.textContent = active.filter((d) => d.category === "kitchen").length;
+}
+
+function updateSnapshotBanner() {
+  const isHistorical =
+    state.activeSnapshotId &&
+    state.latestSnapshotId &&
+    state.activeSnapshotId !== state.latestSnapshotId;
+  if (els.backToLatestBtn) els.backToLatestBtn.hidden = !isHistorical;
+  if (els.historyNotice) {
+    els.historyNotice.hidden = !isHistorical;
+    if (isHistorical) {
+      const snap = state.history.find((s) => s.id === state.activeSnapshotId);
+      const label = snap ? snap.label : state.activeSnapshotId;
+      els.historyNoticeText.textContent = `目前正在檢視歷史時間點：${label}`;
+    }
+  }
+}
+
+function renderSnapshotPicker() {
+  if (!els.snapshotSelect) return;
+  if (!state.history.length) {
+    els.snapshotSelect.innerHTML = `<option value="">目前版本</option>`;
+    return;
+  }
+  els.snapshotSelect.innerHTML = state.history
+    .map((s) => {
+      const c = s.counts ? ` (${s.counts.mine}/${s.counts.wife}/${s.counts.kitchen})` : "";
+      return `<option value="${escapeHtml(s.id)}">${escapeHtml(s.label)}${escapeHtml(c)}</option>`;
+    })
+    .join("");
+  if (state.activeSnapshotId) {
+    els.snapshotSelect.value = state.activeSnapshotId;
+  }
+}
+
 function render() {
   if (!state.data) return;
   els.updatedTime.textContent = formatTime(state.data.updatedAt);
   els.updateSummary.textContent = state.data.updateSummary || "";
   persistSets();
+  updateTabCounts();
+  updateSnapshotBanner();
 
   const isDealTab = ["gmail", "mine", "wife", "kitchen", "saved"].includes(state.activeTab);
   els.filterBar.hidden = !isDealTab;
@@ -273,7 +329,53 @@ function render() {
   else renderProfile();
 }
 
+async function loadSnapshot(snapshotId, showFeedback = false) {
+  const snap = state.history.find((s) => s.id === snapshotId);
+  const targetFile = snap ? snap.file : "data/deals.json";
+  try {
+    const res = await fetch(`${targetFile}?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    state.data = await res.json();
+    state.activeSnapshotId = snap ? snap.id : state.latestSnapshotId;
+    if (els.snapshotSelect && state.activeSnapshotId) {
+      els.snapshotSelect.value = state.activeSnapshotId;
+    }
+    const url = new URL(window.location.href);
+    if (state.activeSnapshotId && state.activeSnapshotId !== state.latestSnapshotId) {
+      url.searchParams.set("snapshot", state.activeSnapshotId);
+    } else {
+      url.searchParams.delete("snapshot");
+    }
+    window.history.replaceState({}, "", url);
+    render();
+    if (showFeedback) {
+      showToast(snap ? `已切換至 ${snap.label}` : "已重新載入最新清單");
+    }
+  } catch (err) {
+    els.updatedTime.textContent = "載入失敗";
+    els.viewPriority.innerHTML = `<div class="empty-state">無法讀取資料檔案（${escapeHtml(err.message)}），請稍後重整頁面。</div>`;
+  }
+}
+
 async function loadData(showFeedback = false) {
+  try {
+    const hRes = await fetch(`data/history.json?t=${Date.now()}`, { cache: "no-store" });
+    if (hRes.ok) {
+      const hData = await hRes.json();
+      state.history = Array.isArray(hData.snapshots) ? hData.snapshots : [];
+      state.latestSnapshotId = hData.latest || (state.history[0] && state.history[0].id) || null;
+      const requested = new URLSearchParams(window.location.search).get("snapshot");
+      const hasRequested = requested && state.history.some((s) => s.id === requested);
+      const targetId = showFeedback ? state.latestSnapshotId : (hasRequested ? requested : state.latestSnapshotId);
+      state.activeSnapshotId = targetId;
+      renderSnapshotPicker();
+      await loadSnapshot(targetId, showFeedback);
+      return;
+    }
+  } catch {
+    // Fallback to data/deals.json if history.json is unavailable
+  }
+
   try {
     const res = await fetch(`data/deals.json?t=${Date.now()}`, { cache: "no-store" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -295,6 +397,18 @@ document.querySelectorAll(".tab-btn").forEach((btn) => {
   });
 });
 
+if (els.snapshotSelect) {
+  els.snapshotSelect.addEventListener("change", (e) => {
+    if (e.target.value) loadSnapshot(e.target.value, true);
+  });
+}
+
+const goLatest = () => {
+  if (state.latestSnapshotId) loadSnapshot(state.latestSnapshotId, true);
+};
+if (els.backToLatestBtn) els.backToLatestBtn.addEventListener("click", goLatest);
+if (els.bannerLatestBtn) els.bannerLatestBtn.addEventListener("click", goLatest);
+
 els.searchInput.addEventListener("input", (e) => {
   state.query = e.target.value;
   renderDeals();
@@ -308,6 +422,7 @@ els.deepDiscountOnly.addEventListener("change", (e) => {
 els.resetDismissedBtn.addEventListener("click", () => {
   state.dismissedIds.clear();
   persistSets();
+  updateTabCounts();
   renderDeals();
   showToast("已還原所有略過項目");
 });
@@ -344,6 +459,7 @@ els.viewDeals.addEventListener("click", async (e) => {
   if (dismissBtn) {
     state.dismissedIds.add(dismissBtn.dataset.dismiss);
     persistSets();
+    updateTabCounts();
     renderDeals();
     showToast("已略過此項目");
   }

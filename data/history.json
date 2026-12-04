@@ -1,0 +1,31 @@
+{
+  "latest": "2026-12-04T12-30",
+  "snapshots": [
+    {
+      "id": "2026-12-04T12-30",
+      "updatedAt": "2026-12-04T12:30:00+08:00",
+      "label": "12/04 12:30（最新）",
+      "file": "data/snapshots/2026-12-04T12-30.json",
+      "counts": {
+        "mine": 10,
+        "wife": 10,
+        "kitchen": 10,
+        "total": 30
+      },
+      "summary": "12/04 12:30 最新巡檢完成：各分類已擴充為 10 項精選單品（你的裝備 10 / 老婆專區 10 / 廚具升級 10），全部採用驗證實品圖；新增 Patagonia 軍綠刷毛、Salomon XT-6、Tory Burch Kira、Lancôme 小黑瓶禮盒、Jellycat 巴塞羅熊、藤次郎／GLOBAL 廚刀、Fellow 手沖壺與吉川雪平鍋，並支援右上角切換歷史時間點！"
+    },
+    {
+      "id": "2026-12-04T01-20",
+      "updatedAt": "2026-12-04T01:20:00+08:00",
+      "label": "12/04 01:20",
+      "file": "data/snapshots/2026-12-04T01-20.json",
+      "counts": {
+        "mine": 6,
+        "wife": 5,
+        "kitchen": 3,
+        "total": 14
+      },
+      "summary": "已升級為單品圖文選物清單：新增小米 S Pro Mini LED 55（408 分區 / NT$19,999）、修正為真正白面原木腳餐桌，並挑出 12 款適合你的單品特價（含 Estée Lauder 42 折禮盒、TNF 刷毛 5 折、Carhartt WIP 工裝、Adidas 大地棕 Spezial、River Light 極鐵鍋等）。"
+    }
+  ]
+}

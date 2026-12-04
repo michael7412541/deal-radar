@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-04T01:20:00+08:00",
-  "updateSummary": "已升級為單品圖文選物清單：新增小米 S Pro Mini LED 55（408 分區 / NT$19,999）、修正為真正白面原木腳餐桌，並挑出 12 款適合你的單品特價（含 Estée Lauder 42 折禮盒、TNF 刷毛 5 折、Carhartt WIP 工裝、Adidas 大地棕 Spezial、River Light 極鐵鍋等）。",
+  "updatedAt": "2026-12-04T12:30:00+08:00",
+  "updateSummary": "12/04 12:30 最新巡檢完成：各分類已擴充為 10 項精選單品（你的裝備 10 / 老婆專區 10 / 廚具升級 10），全部採用驗證實品圖；新增 Patagonia 軍綠刷毛、Salomon XT-6、Tory Burch Kira、Lancôme 小黑瓶禮盒、Jellycat 巴塞羅熊、藤次郎／GLOBAL 廚刀、Fellow 手沖壺與吉川雪平鍋，並支援右上角切換歷史時間點！",
   "priorityTargets": {
     "tv": {
       "title": "55 吋分區控光電視",
@@ -391,13 +391,317 @@
       "reason": "符合你「需要保固的電器在台灣買」原則！金鐘罩防飛濺設計打濃湯、醬料、冰沙超省事，MQ5035 配件組 CP 值最高。",
       "expires": "雙 12 電商檔期",
       "url": "https://24h.pchome.com.tw/search/?q=Braun%20MQ5035"
+    },
+    {
+      "id": "item-patagonia-better-sweater",
+      "title": "Patagonia Better Sweater 1/4-Zip 刷毛套頭衫（Industrial Green 軍綠）",
+      "brand": "Working Class Heroes / Altitude Sports",
+      "category": "mine",
+      "fromGmail": false,
+      "image": "images/patagonia-better-sweater.jpg",
+      "discountPercent": 40,
+      "discountLabel": "最高 6 折",
+      "salePrice": "約 US$79 - 89（約 NT$2,550 - 2,900）",
+      "origPrice": "原價 US$139（台灣定價 NT$5,280）",
+      "fitNote": "162/62 美版建議 XS 或 S 號（單穿／中層皆宜）",
+      "promoCode": "",
+      "shipping": "英國／美加集運",
+      "reason": "Patagonia 經典針織感保暖抓絨，Industrial Green 軍綠完全命中大地色衣櫃，海外折扣＋集運約台灣專櫃 55 折。",
+      "expires": "冬季換季特賣",
+      "url": "https://www.altitude-sports.com/products/patagonia-better-sweater-1-4-zip-fleece-jacket-mens-llll-pat-25523"
+    },
+    {
+      "id": "item-salomon-xt6",
+      "title": "Salomon XT-6 戶外機能越野鞋（Black / Phantom 炭黑）",
+      "brand": "Altitude Sports / Salomon",
+      "category": "mine",
+      "fromGmail": false,
+      "image": "images/salomon-xt6.jpg",
+      "discountPercent": 35,
+      "discountLabel": "海外 65 折起",
+      "salePrice": "約 US$130 - 150（約 NT$4,200 - 4,850）",
+      "origPrice": "台灣定價 NT$6,980",
+      "fitNote": "鞋楦偏窄，建議大半號（搭配工裝寬褲比例極佳）",
+      "promoCode": "",
+      "shipping": "美加／英國集運",
+      "reason": "Gorpcore 戶外機能代表鞋款，Quicklace 快綁系統＋避震中底，搭 Carhartt Double Knee 或 UQ 寬褲超帥。",
+      "expires": "季末尺碼補貨",
+      "url": "https://www.altitude-sports.com/search?q=Salomon+XT-6"
+    },
+    {
+      "id": "item-carhartt-american-hoodie",
+      "title": "Carhartt WIP Hooded American Script 重磅連帽衛衣（Ash Heather 炭灰白）",
+      "brand": "Carhartt WIP / END.",
+      "category": "mine",
+      "fromGmail": false,
+      "image": "images/carhartt-american-hoodie.jpg",
+      "discountPercent": 42,
+      "discountLabel": "58 折",
+      "salePrice": "約 NT$2,480 - 2,800",
+      "origPrice": "台灣定價 NT$4,280",
+      "fitNote": "162/62 歐美版寬鬆落肩，建議 S 號或 XS 號",
+      "promoCode": "",
+      "shipping": "英國／歐洲集運",
+      "reason": "12.3 oz 重磅刷毛帽挺不軟塌，胸前經典雙色刺繡小標，秋冬內搭在 Detroit 外套或 ACG 衝鋒衣裡都超百搭。",
+      "expires": "冬季折扣追蹤",
+      "url": "https://www.carhartt-wip.com.tw/products/hooded-american-script-sweat-674fcc1c34aacd0001088a82"
+    },
+    {
+      "id": "item-tnf-borealis-pack",
+      "title": "The North Face Borealis 28L 戶外機能後背包（炭灰／黑）",
+      "brand": "Altitude Sports / REI",
+      "category": "mine",
+      "fromGmail": false,
+      "image": "images/tnf-borealis-pack.jpg",
+      "discountPercent": 40,
+      "discountLabel": "6 折",
+      "salePrice": "約 US$59 - 65（約 NT$1,900 - 2,100）",
+      "origPrice": "原價 US$99（台灣定價 NT$3,980）",
+      "fitNote": "28L 通勤＋兩天一夜出遊剛剛好，FlexVent 減壓背負系統",
+      "promoCode": "",
+      "shipping": "美加集運",
+      "reason": "日常通勤、放筆電或戶外輕旅行萬用神包！美國／加拿大折扣季常壓到 60 美元左右，不到台灣定價 55 折。",
+      "expires": "冬季出清中",
+      "url": "https://www.altitude-sports.com/p/the-north-face-borealis-backpack-28l-tnf-nf0a52se"
+    },
+    {
+      "id": "item-tory-burch-kira",
+      "title": "Tory Burch Kira Chevron 羊皮絎縫斜背相機包（經典雙 T 金標）",
+      "brand": "Selfridges / THE OUTNET",
+      "category": "wife",
+      "fromGmail": true,
+      "image": "images/tory-burch-kira.jpg",
+      "discountPercent": 45,
+      "discountLabel": "55 折",
+      "salePrice": "約 £195 - 235（約 NT$8,000 - 9,600）",
+      "origPrice": "台灣專櫃約 NT$17,900",
+      "fitNote": "老婆包包清單・小羊皮手感柔嫩、容量可放長夾與手機",
+      "promoCode": "",
+      "shipping": "英國直寄台灣／集運",
+      "reason": "THE OUTNET 與 Selfridges 季末封館常有 Tory Burch 絎縫包 5-6 折，價差近萬元，送禮質感滿分。",
+      "expires": "季末封館折扣",
+      "url": "https://www.theoutnet.com/en-gb/shop/designers/tory-burch/bags"
+    },
+    {
+      "id": "item-longchamp-le-pliage",
+      "title": "Longchamp Le Pliage Original 尼龍摺疊手提／肩背包（M 號）",
+      "brand": "Selfridges / PChome",
+      "category": "wife",
+      "fromGmail": false,
+      "image": "images/longchamp-le-pliage.jpg",
+      "discountPercent": 35,
+      "discountLabel": "約 65 折",
+      "salePrice": "約 NT$3,280 - 3,680",
+      "origPrice": "專櫃定價 NT$5,200+",
+      "fitNote": "老婆通勤／出國萬用輕量包・可摺疊不佔空間",
+      "promoCode": "",
+      "shipping": "歐洲集運 / 台灣現貨",
+      "reason": "超耐操又輕量的法式國民包，防潑水尼龍配真皮提把，出遊裝水壺雨傘毫無負擔。",
+      "expires": "季節配色折扣",
+      "url": "https://24h.pchome.com.tw/search/?q=Longchamp%20Le%20Pliage"
+    },
+    {
+      "id": "item-lancome-genifique-set",
+      "title": "Lancôme 蘭蔻超未來肌因賦活露（小黑瓶 50ml＋眼霜三件禮盒）",
+      "brand": "LOOKFANTASTIC",
+      "category": "wife",
+      "fromGmail": true,
+      "image": "images/lancome-genifique-set.jpg",
+      "discountPercent": 45,
+      "discountLabel": "55 折禮盒",
+      "salePrice": "£70 - 82（約 NT$2,880 - 3,360）",
+      "origPrice": "價值 £128（台灣專櫃同組破 NT$6,000）",
+      "fitNote": "老婆專櫃美妝・聖誕限定巴黎粉紅鐵盒包裝",
+      "promoCode": "SAVE",
+      "shipping": "英國直寄台灣／集運",
+      "reason": "Lookfantastic 聖誕限定小黑瓶 50ml 正貨禮盒再送小樣＋眼霜，疊加站內碼幾乎半價入手。",
+      "expires": "節慶禮盒售完為止",
+      "url": "https://www.lookfantastic.com/p/lancome-genifique-ultimate-serum-50ml-gift-set/17927581/"
+    },
+    {
+      "id": "item-jomalone-english-pear",
+      "title": "Jo Malone London 英國梨與甜豌豆香水 50ml（附經典奶油黑緞帶禮盒）",
+      "brand": "LOOKFANTASTIC / Selfridges",
+      "category": "wife",
+      "fromGmail": false,
+      "image": "images/jomalone-english-pear.jpg",
+      "discountPercent": 35,
+      "discountLabel": "英鎊直買省 35%",
+      "salePrice": "約 £68 - 78（約 NT$2,790 - 3,200）",
+      "origPrice": "台灣專櫃定價 NT$4,450",
+      "fitNote": "老婆香氛精選・清爽果香花調、四季百搭",
+      "promoCode": "",
+      "shipping": "英國集運 / Selfridges 直寄",
+      "reason": "英國原產地定價本來就比台灣甜，搭 Selfridges 或 Lookfantastic 活動省逾千元。",
+      "expires": "冬季香氛檔期",
+      "url": "https://www.lookfantastic.com/p/jo-malone-london-english-pear-sweet-pea-cologne-50ml/15795471/"
+    },
+    {
+      "id": "item-jellycat-bartholomew",
+      "title": "Jellycat Bartholomew Bear 巴塞羅熊絨毛玩偶（Medium 28cm）",
+      "brand": "Selfridges",
+      "category": "wife",
+      "fromGmail": false,
+      "image": "images/jellycat-bartholomew.jpg",
+      "discountPercent": 30,
+      "discountLabel": "英國官網直買省 30%",
+      "salePrice": "£28（約 NT$1,150）",
+      "origPrice": "台灣代購常見售價 NT$1,680 - 1,980",
+      "fitNote": "老婆最愛熊熊＆可愛小物・Selfridges 正品免踩代購雷",
+      "promoCode": "",
+      "shipping": "Selfridges 英國直寄／合箱集運",
+      "reason": "爆紅療癒系巴塞羅熊！不用給代購賺價差，在 Selfridges 買包或美妝時順手帶一隻回家，老婆絕對超開心。",
+      "expires": "補貨即秒殺",
+      "url": "https://www.selfridges.com/GB/en/cat/jellycat/"
+    },
+    {
+      "id": "item-tojiro-dp-knife",
+      "title": "藤次郎 藤寅作 日本境內版 VG10 DP 鈷合金鋼牛刀 24cm（日本製）",
+      "brand": "Amazon JP / Yahoo",
+      "category": "kitchen",
+      "fromGmail": false,
+      "image": "images/tojiro-dp-knife.jpg",
+      "discountPercent": 40,
+      "discountLabel": "日亞省 40%",
+      "salePrice": "約 ¥9,800 - 11,500（約 NT$2,150 - 2,500）",
+      "origPrice": "台灣通路售價 NT$4,100 - 4,400",
+      "fitNote": "三層鋼 VG10 刀芯超好切、好磨，日亞買與台灣價差極大",
+      "promoCode": "",
+      "shipping": "日亞直寄 / 日本集運",
+      "reason": "日本料理職人入門神刀！切舒肥牛排與備料行雲流水，跟 River Light 鐵鍋一起走日本集運超划算。",
+      "expires": "常態日亞高價差",
+      "url": "https://www.amazon.co.jp/s?k=%E8%97%A4%E5%AF%85%E4%BD%9C+DP%E3%82%B3%E3%83%90%E3%83%AB%E3%83%88%E5%90%88%E9%87%91%E9%8B%BC"
+    },
+    {
+      "id": "item-global-g2-knife",
+      "title": "YOSHIKIN 具良治 GLOBAL G-2 經典一體成型不鏽鋼牛刀 20cm",
+      "brand": "Amazon JP / PChome",
+      "category": "kitchen",
+      "fromGmail": false,
+      "image": "images/global-g2-knife.jpg",
+      "discountPercent": 38,
+      "discountLabel": "日亞省 38%",
+      "salePrice": "約 ¥11,000（約 NT$2,420）",
+      "origPrice": "台灣公司貨售價 NT$3,980",
+      "fitNote": "20cm 家庭萬用尺寸・全鋼一體成型不藏汙納垢",
+      "promoCode": "",
+      "shipping": "日亞直寄 / 日本集運",
+      "reason": "無縫不鏽鋼點狀防滑握柄超好清洗，配重輕巧不累手，跟藤次郎同為高 CP 值日本製主廚刀首選。",
+      "expires": "日亞直購價差",
+      "url": "https://www.amazon.co.jp/s?k=GLOBAL+G-2+20cm"
+    },
+    {
+      "id": "item-fellow-stagg-ekg",
+      "title": "Fellow Stagg EKG 電子溫控手沖壺 600ml（消光黑・110V 台灣保固）",
+      "brand": "PChome / momo（2年保固）",
+      "category": "kitchen",
+      "fromGmail": false,
+      "image": "images/fellow-stagg-ekg.jpg",
+      "discountPercent": 30,
+      "discountLabel": "雙12折後＋回饋",
+      "salePrice": "約 NT$4,480 - 4,880",
+      "origPrice": "定價 NT$6,280",
+      "fitNote": "加熱電器選台灣 110V 公司貨 2 年保固最安心",
+      "promoCode": "",
+      "shipping": "台灣免運＋2年保固",
+      "reason": "精準 ±1°C 控溫＋60 分鐘保溫，細長鵝頸壺嘴水流穩定，消光黑外型放在廚房中島顏值無敵。",
+      "expires": "12 月家電回饋檔期",
+      "url": "https://24h.pchome.com.tw/prod/DMATDL-A900AWRFW"
+    },
+    {
+      "id": "item-balmuda-range",
+      "title": "BALMUDA The Range 蒸氣微波烤箱 18L（極簡白・台灣公司貨）",
+      "brand": "PChome / 百貨家電",
+      "category": "kitchen",
+      "fromGmail": false,
+      "image": "images/balmuda-range.jpg",
+      "discountPercent": 25,
+      "discountLabel": "家電檔期省 4 千+",
+      "salePrice": "約 NT$14,990 - 16,800",
+      "origPrice": "定價 NT$20,990",
+      "fitNote": "高瓦數廚房電器建議買台灣 110V 原廠保固",
+      "promoCode": "",
+      "shipping": "台灣免運＋原廠保固",
+      "reason": "結合微波與烤箱功能，極簡白色機身搭配吉他音效旋鈕，跟你們規劃的白面原木餐桌風格絕配。",
+      "expires": "雙 12 家電特價",
+      "url": "https://24h.pchome.com.tw/search/?q=BALMUDA%20The%20Range"
+    },
+    {
+      "id": "item-oxo-salad-spinner",
+      "title": "OXO Good Grips 按壓式蔬菜香草脫水器 3L（新版小號・適用 1-3 人份）",
+      "brand": "PChome / Amazon US",
+      "category": "kitchen",
+      "fromGmail": false,
+      "image": "images/oxo-salad-spinner.jpg",
+      "discountPercent": 35,
+      "discountLabel": "特價省 35%",
+      "salePrice": "約 NT$799 - 899",
+      "origPrice": "原價 NT$1,280",
+      "fitNote": "3L 尺寸小家庭剛好，按壓煞車＋瀝水籃可當沙拉盆",
+      "promoCode": "",
+      "shipping": "台灣 24h 到貨",
+      "reason": "洗完青菜按兩下就把水甩乾，下 River Light 鐵鍋快炒完全不油爆、做沙拉更爽脆，用過就回不去的小神器。",
+      "expires": "廚具滿額折價",
+      "url": "https://24h.pchome.com.tw/prod/DEAG27-A900I96JC"
+    },
+    {
+      "id": "item-yoshikawa-yukihira",
+      "title": "日本吉川 Yoshikawa 燕三條 IH 槌目不鏽鋼雪平鍋 20cm（1.6L）",
+      "brand": "Amazon JP / PChome",
+      "category": "kitchen",
+      "fromGmail": false,
+      "image": "images/yoshikawa-yukihira.jpg",
+      "discountPercent": 40,
+      "discountLabel": "日亞省 40%",
+      "salePrice": "約 ¥2,200 - 2,600（約 NT$490 - 580）",
+      "origPrice": "台灣代理售價 NT$980 - 1,180",
+      "fitNote": "20cm 煮泡麵、燙青菜、熱牛奶、熬味噌湯最順手",
+      "promoCode": "",
+      "shipping": "日亞合箱 / 台灣現貨",
+      "reason": "跟厚重 Staub 鑄鐵鍋和快炒鐵鍋形成黃金三角！輕量導熱快、雙側倒口設計不滴湯，日亞湊單必帶。",
+      "expires": "常態日亞低價",
+      "url": "https://www.amazon.co.jp/s?k=%E3%83%A8%E3%82%B7%E3%82%AB%E3%83%AF+%E9%9B%AA%E5%B9%B3%E9%8D%8B+20cm+IH"
+    },
+    {
+      "id": "item-microplane-zester",
+      "title": "Microplane Classic Zester 美國經典不鏽鋼刨絲器（起司／檸檬皮／蒜泥）",
+      "brand": "Amazon US / JP",
+      "category": "kitchen",
+      "fromGmail": false,
+      "image": "images/microplane-zester.jpg",
+      "discountPercent": 40,
+      "discountLabel": "美亞 6 折價差",
+      "salePrice": "約 US$12 - 15（約 NT$390 - 490）",
+      "origPrice": "台灣專櫃定價 NT$790 - 880",
+      "fitNote": "美亞湊單免運神物・不鏽鋼蝕刻刀刃極度鋒利",
+      "promoCode": "",
+      "shipping": "美國集運／美亞合箱",
+      "reason": "刨帕瑪森起司、檸檬皮、生薑或蒜泥像雪花一樣細緻，買 Anova 舒肥棒時順手合箱最省運費。",
+      "expires": "常態美亞湊單",
+      "url": "https://www.amazon.com/s?k=Microplane+Classic+Zester"
     }
   ],
   "profile": {
     "body": "162 cm / 62 kg（歐美品牌通常 S 號或 XS 號；日韓品牌 M 號）",
     "style": "大地色系（軍綠、卡其、沙色、炭灰）、工裝、戶外機能",
-    "brands": ["UNIQLO", "Carhartt WIP", "The North Face", "馬登工裝", "Nike", "Adidas", "National Geographic", "Tommy Hilfiger", "END."],
-    "wifeLikes": ["包包", "專櫃／歐美美妝", "Hello Kitty 聯名", "熊熊＆可愛小物", "Moomin"],
+    "brands": [
+      "UNIQLO",
+      "Carhartt WIP",
+      "The North Face",
+      "馬登工裝",
+      "Nike",
+      "Adidas",
+      "National Geographic",
+      "Tommy Hilfiger",
+      "END."
+    ],
+    "wifeLikes": [
+      "包包",
+      "專櫃／歐美美妝",
+      "Hello Kitty 聯名",
+      "熊熊＆可愛小物",
+      "Moomin"
+    ],
     "discountRule": "6 折以下（40% off+）最具吸引力；海外自買＋集運為主，除非大件／重物／需台灣保固才在台灣買，不買代購",
     "ownedGear": [
       "廚具：Staub 鑄鐵鍋（考慮補：舒肥棒、調理棒、日本鐵鍋）",
@@ -407,21 +711,66 @@
       "老婆手機：Samsung S23 Ultra（目標：S26 Ultra NT$30,000 內）"
     ],
     "quickSites": [
-      { "name": "ASOS Sale", "url": "https://www.asos.com/men/sale/cat/?cid=8409" },
-      { "name": "size? Sale", "url": "https://www.size.co.uk/sale/" },
-      { "name": "Footpatrol", "url": "https://www.footpatrol.com/sale/" },
-      { "name": "Foot Locker", "url": "https://www.footlocker.com/category/sale.html" },
-      { "name": "JD Sports", "url": "https://www.jdsports.co.uk/sale/" },
-      { "name": "Tommy USA", "url": "https://usa.tommy.com/en/sale" },
-      { "name": "Farfetch Sale", "url": "https://www.farfetch.com/tw/shopping/men/sale/all/items.aspx" },
-      { "name": "THE OUTNET", "url": "https://www.theoutnet.com/" },
-      { "name": "OUTLETCITY", "url": "https://www.outletcity.com/" },
-      { "name": "TACDIS", "url": "https://www.tacticaldistributors.com/collections/deals" },
-      { "name": "REI Outlet", "url": "https://www.rei.com/rei-garage" },
-      { "name": "Selfridges", "url": "https://www.selfridges.com/" },
-      { "name": "LOOKFANTASTIC", "url": "https://www.lookfantastic.com/" },
-      { "name": "END. Sale", "url": "https://www.endclothing.com/row/sale" },
-      { "name": "parfumdreams", "url": "https://www.parfumdreams.co.uk/" }
+      {
+        "name": "ASOS Sale",
+        "url": "https://www.asos.com/men/sale/cat/?cid=8409"
+      },
+      {
+        "name": "size? Sale",
+        "url": "https://www.size.co.uk/sale/"
+      },
+      {
+        "name": "Footpatrol",
+        "url": "https://www.footpatrol.com/sale/"
+      },
+      {
+        "name": "Foot Locker",
+        "url": "https://www.footlocker.com/category/sale.html"
+      },
+      {
+        "name": "JD Sports",
+        "url": "https://www.jdsports.co.uk/sale/"
+      },
+      {
+        "name": "Tommy USA",
+        "url": "https://usa.tommy.com/en/sale"
+      },
+      {
+        "name": "Farfetch Sale",
+        "url": "https://www.farfetch.com/tw/shopping/men/sale/all/items.aspx"
+      },
+      {
+        "name": "THE OUTNET",
+        "url": "https://www.theoutnet.com/"
+      },
+      {
+        "name": "OUTLETCITY",
+        "url": "https://www.outletcity.com/"
+      },
+      {
+        "name": "TACDIS",
+        "url": "https://www.tacticaldistributors.com/collections/deals"
+      },
+      {
+        "name": "REI Outlet",
+        "url": "https://www.rei.com/rei-garage"
+      },
+      {
+        "name": "Selfridges",
+        "url": "https://www.selfridges.com/"
+      },
+      {
+        "name": "LOOKFANTASTIC",
+        "url": "https://www.lookfantastic.com/"
+      },
+      {
+        "name": "END. Sale",
+        "url": "https://www.endclothing.com/row/sale"
+      },
+      {
+        "name": "parfumdreams",
+        "url": "https://www.parfumdreams.co.uk/"
+      }
     ]
   }
 }
