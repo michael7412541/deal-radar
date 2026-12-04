@@ -220,7 +220,7 @@ img {
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
-  background: var(--bg-photo);
+  background: #ffffff;
   overflow: hidden;
   border-bottom: 1px solid var(--border-line);
 }
@@ -228,7 +228,7 @@ img {
 .photo-box img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
 }
 

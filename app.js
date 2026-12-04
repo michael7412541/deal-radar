@@ -64,7 +64,7 @@ function escapeHtml(str) {
 function renderPhoto(src, alt, topBadge, topTone, bottomLabel) {
   return `
     <div class="photo-box">
-      <img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" onerror="this.parentElement.classList.add('is-fallback'); this.replaceWith(document.createTextNode('${escapeHtml(alt)}'));" />
+      <img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" onerror="this.parentElement.classList.add('is-fallback'); this.replaceWith(document.createTextNode(this.alt));" />
       ${topBadge ? `<span class="photo-badge-tl ${escapeHtml(topTone || "")}">${escapeHtml(topBadge)}</span>` : ""}
       ${bottomLabel ? `<span class="photo-badge-bl">${escapeHtml(bottomLabel)}</span>` : ""}
     </div>
