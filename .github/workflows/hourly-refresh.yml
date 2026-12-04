@@ -1,0 +1,45 @@
+name: Hourly Deal Radar Refresh
+
+on:
+  schedule:
+    # Run every hour on the hour (UTC == Asia/Taipei top of hour)
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hourly-deal-radar
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Fetch live deals and generate hourly snapshot
+        run: python3 scripts/hourly_refresh.py
+
+      - name: Commit and push new hourly snapshot
+        run: |
+          git config user.name "deal-radar-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          TS=$(TZ=Asia/Taipei date +"%Y-%m-%d %H:%M")
+          git commit -m "Hourly deal radar refresh (${TS} +08:00)"
+          git pull --rebase origin main
+          git push origin main
