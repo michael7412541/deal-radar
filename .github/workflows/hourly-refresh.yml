@@ -1,9 +1,7 @@
 name: Hourly Deal Radar Refresh
 
 on:
-  schedule:
-    # Run every hour at minute 13 (avoids :00/:15/:30/:45 global GitHub Actions cron congestion & drops)
-    - cron: '13 * * * *'
+  # Driven hourly on the dot by Google Apps Script (cloud/google-apps-script/trigger.gs)
   workflow_dispatch:
 
 permissions:
