@@ -1,10 +1,23 @@
 {
-  "latest": "2026-12-07T19-07",
+  "latest": "2026-12-07T20-08",
   "snapshots": [
+    {
+      "id": "2026-12-07T20-08",
+      "updatedAt": "2026-12-07T20:08:00+08:00",
+      "label": "12/07 20:08（最新）",
+      "file": "data/snapshots/2026-12-07T20-08.json",
+      "counts": {
+        "mine": 10,
+        "wife": 10,
+        "kitchen": 10,
+        "total": 30
+      },
+      "summary": "12/07 20:08 海外雲端巡檢完成：以歐美日海外網站為主即時撈取 30 項特價單品（你的裝備 10 / 老婆專區 10 / 廚具升級 10，本小時新輪替 18 項），涵蓋 Bodega、Extra Butter、Deadstock、Slam City、TACDIS、Dagne Dover、Sanrio、JapanLA、Moomin、Rare Beauty、Glossier、Anova、Our Place、Fellow、Knifewear。"
+    },
     {
       "id": "2026-12-07T19-07",
       "updatedAt": "2026-12-07T19:07:00+08:00",
-      "label": "12/07 19:07（最新）",
+      "label": "12/07 19:07",
       "file": "data/snapshots/2026-12-07T19-07.json",
       "counts": {
         "mine": 10,
